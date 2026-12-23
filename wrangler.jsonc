@@ -22,7 +22,7 @@
 	"vars": {
 		// Public Turnstile site key (safe to expose to browser).
 		// For local testing, Cloudflare's always-pass test site key is: 1x00000000000000000000AA
-		"TURNSTILE_SITE_KEY": "",
+		"TURNSTILE_SITE_KEY": "0x4AAAAAAG9UfkM_8opJ6GlP",
 		// Comma-separated allowed origins for CORS (leave empty for same-origin only).
 		"ALLOWED_ORIGINS": "",
 		// Contact email displayed in responses/docs.
