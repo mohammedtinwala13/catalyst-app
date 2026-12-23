@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#080a10">
+  <title>Waitlist Admin — CATALYST</title>
+  <link rel="icon" href="/assets/icons/catalyst.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/design/system/catalyst-tokens.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/app.css">
+  <link rel="stylesheet" href="/css/catalyst-identity.css">
+  <link rel="stylesheet" href="/css/catalyst-site.css">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="/" aria-label="CATALYST home">
+        <span class="logo-symbol"><img src="/assets/icons/catalyst-mark.svg" alt="" width="64" height="48"></span>
+        <span class="wordmark-crop" aria-hidden="true"><img src="/assets/brand/catalyst-wordmark.svg" alt="" width="920" height="180"></span>
+      </a>
+      <div class="nav-actions">
+        <button type="button" class="icon-btn theme-toggle" id="adm-theme-toggle" aria-label="Switch to light mode" aria-pressed="false">
+          <span aria-hidden="true">☼</span>
+        </button>
+        <a class="btn secondary" href="/">Public site</a>
+        <button type="button" class="btn join-cta" id="adm-logout" hidden>Sign out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="adm-main container" id="main">
+    <p id="adm-loading" style="text-align:center;color:var(--catalyst-text-muted);">Checking administrator session…</p>
+
+    <section id="adm-login-view" class="adm-login-wrap" hidden aria-labelledby="adm-login-title">
+      <p class="eyebrow">Restricted area</p>
+      <h1 id="adm-login-title">Waitlist Admin</h1>
+      <p>Sign in with your administrator credentials. All access is verified server-side.</p>
+      <form id="adm-login-form" style="display:grid;gap:14px;" novalidate>
+        <div class="field">
+          <label for="adm-email">Administrator email</label>
+          <input id="adm-email" name="email" type="email" required autocomplete="username" placeholder="admin@catalyst.example">
+        </div>
+        <div class="field">
+          <label for="adm-password">Password</label>
+          <input id="adm-password" name="password" type="password" required autocomplete="current-password">
+        </div>
+        <p id="adm-login-error" class="form-status form-status--error" hidden role="alert"></p>
+        <button type="submit" class="btn btn-lg btn-join" id="adm-login-btn">Sign in</button>
+      </form>
+    </section>
+
+    <section id="adm-dashboard-view" hidden aria-labelledby="adm-dash-title">
+      <div class="adm-topbar">
+        <div>
+          <p class="eyebrow">Administration</p>
+          <h1 id="adm-dash-title">Waitlist Overview</h1>
+          <p id="adm-signed-in-as" style="margin:6px 0 0;color:var(--catalyst-text-muted);font-size:.88rem;"></p>
+        </div>
+        <div class="adm-topbar-actions">
+          <button type="button" class="btn secondary" id="adm-refresh">Refresh</button>
+          <button type="button" class="btn join-cta" id="adm-export">Export CSV</button>
+        </div>
+      </div>
+
+      <p id="adm-dash-error" class="form-status form-status--error" hidden role="alert" style="margin-bottom:16px;"></p>
+
+      <div class="adm-kpis">
+        <div class="adm-kpi"><span class="adm-kpi-label">Total registrations</span><span class="adm-kpi-val" id="kpi-total">0</span></div>
+        <div class="adm-kpi"><span class="adm-kpi-label">Today (UTC)</span><span class="adm-kpi-val" id="kpi-today">0</span></div>
+        <div class="adm-kpi"><span class="adm-kpi-label">Last 7 days</span><span class="adm-kpi-val" id="kpi-week">0</span></div>
+        <div class="adm-kpi"><span class="adm-kpi-label">Status: New</span><span class="adm-kpi-val" id="kpi-new">0</span></div>
+      </div>
+
+      <div class="adm-analytics">
+        <article class="adm-card"><h2>By Role</h2><ul class="adm-bar-list" id="chart-roles"></ul></article>
+        <article class="adm-card"><h2>By City</h2><ul class="adm-bar-list" id="chart-cities"></ul></article>
+        <article class="adm-card"><h2>Registration Trend (14 days)</h2><div class="adm-trend" id="chart-trend"></div></article>
+      </div>
+
+      <form id="adm-filter-form" class="adm-filters">
+        <div><label for="flt-q">Search</label><input id="flt-q" type="search" placeholder="Name or email…"></div>
+        <div>
+          <label for="flt-role">Role</label>
+          <select id="flt-role">
+            <option value="">All roles</option>
+            <option value="Aspiring Founder">Aspiring Founder</option>
+            <option value="Existing Founder">Existing Founder</option>
+            <option value="Developer / Engineer">Developer / Engineer</option>
+            <option value="Business / Strategy">Business / Strategy</option>
+            <option value="Product / Design">Product / Design</option>
+            <option value="Marketing / Growth">Marketing / Growth</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="flt-status">Status</label>
+          <select id="flt-status">
+            <option value="">All statuses</option>
+            <option value="New">New</option>
+            <option value="Contacted">Contacted</option>
+            <option value="Invited">Invited</option>
+            <option value="Converted">Converted</option>
+            <option value="Archived">Archived</option>
+          </select>
+        </div>
+        <div><label for="flt-from">From</label><input id="flt-from" type="date"></div>
+        <div><label for="flt-to">To</label><input id="flt-to" type="date"></div>
+        <button type="submit" class="btn join-cta">Apply</button>
+      </form>
+
+      <div class="adm-table-wrap">
+        <table class="adm-table">
+          <thead>
+            <tr>
+              <th>Name</th><th>Email</th><th>Role</th><th>City</th><th>Status</th><th>Registered</th><th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="adm-table-body"></tbody>
+        </table>
+        <div id="adm-empty" class="adm-empty" hidden>No waitlist registrations match the current filters.</div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="adm-detail-dialog" class="adm-dialog" aria-labelledby="dlg-title">
+    <div class="adm-dialog-head">
+      <h2 id="dlg-title">Registration details</h2>
+      <button type="button" class="icon-btn" id="dlg-close" aria-label="Close details">×</button>
+    </div>
+    <div class="adm-dialog-body" id="dlg-body"></div>
+  </dialog>
+
+  <script src="/js/admin-waitlist.js" defer></script>
+</body>
+</html>

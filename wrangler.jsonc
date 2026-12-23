@@ -1,0 +1,33 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "catalyst-remake",
+	"main": "worker/index.js",
+	"compatibility_date": "2026-12-22",
+	"assets": {
+		"directory": "./dist",
+		"binding": "ASSETS",
+		"run_worker_first": [
+			"/api/*",
+			"/admin/*"
+		]
+	},
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "catalyst-waitlist",
+			"database_id": "64c0ee1f-d700-4235-8f65-54266fabe4eb",
+			"migrations_dir": "migrations"
+		}
+	],
+	"vars": {
+		// Public Turnstile site key (safe to expose to browser).
+		// For local testing, Cloudflare's always-pass test site key is: 1x00000000000000000000AA
+		"TURNSTILE_SITE_KEY": "",
+		// Comma-separated allowed origins for CORS (leave empty for same-origin only).
+		"ALLOWED_ORIGINS": "",
+		// Contact email displayed in responses/docs.
+		"CONTACT_EMAIL": "hello@catalyst.example",
+		// Public admin login email (password hash MUST be stored as a secret, never in vars).
+		"ADMIN_EMAIL": ""
+	}
+}
